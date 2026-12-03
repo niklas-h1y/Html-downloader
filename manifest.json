@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HTML Downloader",
+  "version": "1.0.0",
+  "description": "Download the current page or its nearest visible iframe, including accessible HTML, CSS, JavaScript and JSON resources.",
+  "permissions": ["tabs", "scripting", "downloads", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_popup": "popup.html", "default_title": "HTML Downloader" },
+  "background": { "service_worker": "background.js" }
+}
