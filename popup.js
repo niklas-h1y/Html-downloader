@@ -81,7 +81,7 @@ button.addEventListener("click",async()=>{
     const data=await capture(tabId,frameId);
     const folder="HTML Downloader/"+(new URL(data.url).hostname||"page")+"-"+Date.now();
     const htmlName=(data.title||"index").replace(/[^a-z0-9_-]/gi,"_").slice(0,60)||"index";
-    await downloadFile(dataUrl(data.html),"HTML Downloader/"+(new URL(data.url).hostname||"page")+"-"+Date.now()+"/"+htmlName+".html");
+    await downloadFile(dataUrl(data.html),folder+"/"+htmlName+".html");
     let count=0;
     for(const asset of data.assets){
       const ext=(asset.name.match(/\.[a-z0-9]{1,8}$/i)||[""])[0];
