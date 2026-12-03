@@ -81,12 +81,12 @@ button.addEventListener("click",async()=>{
     const data=await capture(tabId,frameId);
     const folder="HTML Downloader/"+(new URL(data.url).hostname||"page")+"-"+Date.now();
     const htmlName=(data.title||"index").replace(/[^a-z0-9_-]/gi,"_").slice(0,60)||"index";
-    await downloadFile(dataUrl(data.html),"text/html;charset=utf-8",folder+"/"+htmlName+".html");
+    await downloadFile(dataUrl(data.html),"HTML Downloader/"+(new URL(data.url).hostname||"page")+"-"+Date.now()+"/"+htmlName+".html");
     let count=0;
     for(const asset of data.assets){
       const ext=(asset.name.match(/\.[a-z0-9]{1,8}$/i)||[""])[0];
       const filename=folder+"/assets/"+(count+1).toString().padStart(3,"0")+"-"+asset.name;
-      await downloadFile("data:application/octet-stream;base64,"+asset.data,filename);count++;
+      await downloadFile("data:"+(asset.type||"application/octet-stream")+";base64,"+asset.data,filename);count++;
     }
     statusEl.textContent="Saved HTML and "+count+" accessible asset(s).";
   }catch(error){statusEl.textContent=error.message||"Download failed.";}
